@@ -40,6 +40,7 @@ Birden fazla parçası olan her uygulama tek repoda (monorepo) durur ve şu adla
 - Her alt projenin kendi `CLAUDE.md`'si olur: yalnızca o klasöre özgü yapı, kural, komut ve
   "Bitirmeden önce" listesi. Repo geneli kurallar kök `CLAUDE.md`'de kalır.
 - Paket yöneticisi: **npm workspaces**. Lockfile (`package-lock.json`) commit'lenir.
+- Her klasörde hangi ihtiyaç için hangi kütüphanenin kullanılacağı `stack.md`'dedir.
 
 Standarttan önce kurulmuş projeler klasörlerini yeniden adlandırmaz; farklı klasör adları
 sapma olarak projenin kendi `CLAUDE.md`'sinde yazılır.
