@@ -37,6 +37,66 @@ Burada yazılmayan bir durumda o dilin rehberi geçerlidir.
 | Enum üyesi | `UPPER_SNAKE_CASE` | `PascalCase` | `lowerCamelCase` |
 | Private | `_prefix` | `private` anahtar kelimesi (`_` öneki yok); modül içi yardımcı export edilmez | `private` anahtar kelimesi |
 
+## Türkçe karşılık ve amaç yorumu
+
+Ad İngilizce olduğu için, dışarıya açılan her adın üstünde **Türkçe karşılığını ve ne için
+kullanıldığını** söyleyen bir doküman yorumu bulunur. Yorum dilin kendi doküman biçimiyle
+yazılır (docstring, JSDoc, `///`); böylece editör ad üzerine gelindiğinde gösterir.
+
+**Biçim:** `<Türkçe karşılık>: <ne için kullanılır>.` Tek cümle yeterlidir; gerekiyorsa
+ikinci satıra kural, birim veya kısıt eklenir.
+
+**Zorunlu olanlar:**
+- Sınıf, model, tip, arayüz/protokol, enum ve `choices` sınıfı
+- Servis fonksiyonu, dışa açılan (export edilen / public) fonksiyon ve metot
+- React bileşeni ve hook
+- Model alanı: yorum yerine `verbose_name` (Türkçe karşılık) ve gerekiyorsa `help_text`
+  (amaç) kullanılır; admin, form ve OpenAPI şeması bunları kendiliğinden gösterir.
+- API tipindeki alan, adı tek başına anlaşılmıyorsa (birim, hesap yöntemi, olası değerler)
+- `.env.example`'daki her değişken (bir üst satırda `#` yorumu)
+
+**Gerekmeyenler:** yerel değişkenler, private yardımcılar ve adı zaten her şeyi söyleyen
+basit getter/setter. Yorum adı tekrar etmez, adın söyleyemediğini söyler.
+
+```python
+class Order(models.Model):
+    """Sipariş: müşterinin tek seferde verdiği ürün talebi; faturanın kaynağıdır."""
+
+    customer = models.ForeignKey(
+        Customer, on_delete=models.PROTECT, related_name="orders",
+        verbose_name="müşteri", help_text="Siparişi veren müşteri.",
+    )
+    total = models.DecimalField(
+        max_digits=12, decimal_places=2,
+        verbose_name="toplam tutar", help_text="KDV dahil, TL.",
+    )
+
+
+def calculate_order_total(order: Order) -> Decimal:
+    """Sipariş toplamı hesaplama: kalem tutarları - indirim + KDV."""
+```
+
+```ts
+/** Sipariş formu: yeni sipariş oluşturur veya mevcut siparişi düzenler. */
+export function OrderForm({ order, onSubmit }: OrderFormProps) { … }
+
+/** Sipariş listesi sorgusu: filtreye uyan siparişleri sayfalı getirir. */
+export function useOrders(filters: OrderFilters) { … }
+```
+
+```swift
+/// Sipariş listesi ekranı: kullanıcının siparişlerini duruma göre gruplar.
+struct OrderListView: View { … }
+```
+
+```bash
+# Yönetim paneli açık mı: prod'da false, gerektiğinde geçici true.
+ADMIN_ENABLED=false
+```
+
+Bir domain kavramının Türkçe karşılığı her yerde aynıdır ve projenin domain eşleme
+tablosundakiyle örtüşür (`Order` her yorumda "sipariş"tir, bir yerde "talep" olmaz).
+
 ## Python / Django
 
 - **App adı:** tekil, `snake_case` domain adı: `order`, `inventory`, `stock_movement`.
@@ -144,11 +204,41 @@ paketler küçük harf ve noktalı (`com.example.app.order`), Composable fonksiy
   `feat/siparis-iptali`, `fix/login-rate-limit`.
 - **Commit scope:** küçük harf; domain adı (`order`) veya alt proje klasörü (`web`, `ios`).
 
+## İsimlendirme ve SOLID
+
+İyi bir ad tasarımı da ele verir: adı koymakta zorlanılan bir sınıf genellikle fazla iş
+yapıyordur. SOLID prensipleri adlara şöyle yansır:
+
+- **S: Tek sorumluluk.** Bir sınıfın veya fonksiyonun adı tek bir sorumluluğu anlatır.
+  - Adında "and/ve" geçiyorsa (`validate_and_save_order`) ikiye bölünür.
+  - `Manager`, `Helper`, `Utils`, `Common`, `Misc`, `Processor` gibi içi boş adlar
+    kullanılmaz; ne yönettiği yazılır (`OrderNumberGenerator`, `InvoicePdfRenderer`).
+  - Amaç yorumu tek cümleye sığmıyorsa bu da sorumluluğun bölünmesi gerektiğinin işaretidir.
+- **O: Genişlemeye açık, değişikliğe kapalı.** Değişen davranış, rolüyle adlandırılmış bir
+  genişleme noktasının arkasına konur: `PricingStrategy` → `StandardPricingStrategy`,
+  `CampaignPricingStrategy`. Yeni davranış yeni bir sınıf olarak eklenir, mevcut fonksiyona
+  `if kind == ...` dalı olarak değil.
+- **L: Yerine geçebilirlik.** Alt tip, üst tipin adını sonda taşır ve onun sözleşmesini
+  bozmaz: `PaymentGateway` → `StripePaymentGateway`, `FakePaymentGateway`. Üst tipin
+  yerine konduğunda farklı davranan bir alt tip, adıyla değil tasarımıyla düzeltilir.
+- **I: Arayüz ayrımı.** Arayüz/protokol küçüktür ve yeteneğiyle adlandırılır:
+  her şeyi kapsayan tek bir `OrderService` arayüzü yerine `OrderReader` ve `OrderWriter`.
+  Swift'te yetenek bildiren protokol `-able` / `-ing` ile biter (`Exportable`).
+- **D: Bağımlılığın tersine çevrilmesi.** Üst katman soyut adı bilir, somut uygulamayı
+  bilmez. Soyutlama **rol** adını, somut uygulama **teknoloji veya kaynak** önekini taşır:
+  `OrderRepository` (soyut) → `DjangoOrderRepository`, `ApiOrderRepository`,
+  `InMemoryOrderRepository` (test). `Impl` eki ve `I` öneki kullanılmaz.
+
+**Ölçü:** Soyutlama (arayüz, strateji, repository) yalnızca en az iki uygulaması varsa veya
+test için yerine sahte konması gerekiyorsa açılır. Tek uygulaması olan bir arayüz ad
+kirliliğidir; Django'da varsayılan, `architecture.md`'deki `services/` fonksiyonlarıdır.
+
 ## Mevcut projeler
 
 Bu standarttan önce yazılmış kod toplu olarak yeniden adlandırılmaz (`workflow.md` → Küçük
 diff). Mevcut bir klasöre eklenen yeni dosya o klasörün yerleşik düzenine uyar; tutarlılık
-standarttan önce gelir. Yeni klasör, yeni app ve yeni feature bu belgeye göre adlandırılır.
+standarttan önce gelir. Yeni klasör, yeni app ve yeni feature bu belgeye göre adlandırılır. Türkçe karşılık ve
+amaç yorumu yeni yazılan ve değiştirilen adlara eklenir; eski koda toplu yorum eklenmez.
 Projenin sapmaları kendi `CLAUDE.md`'sinde yazılır.
 
 ## Dayanak
