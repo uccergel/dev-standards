@@ -15,6 +15,7 @@ ve hiçbir projeye bağlı değildir. Yeni bir kural önce bir projede denenir, 
 | [`standards/workflow.md`](standards/workflow.md) | Çalışma kuralları, iletişim, "bitti" tanımı, git |
 | [`standards/architecture.md`](standards/architecture.md) | Klasör adları, katman kuralları, API sözleşmesi, iOS |
 | [`standards/naming.md`](standards/naming.md) | Kod, dosya, API, veritabanı (tablo, kolon, constraint, index) ve dal isimlendirmesi; Türkçe amaç yorumu; isimlendirme ve SOLID |
+| [`standards/stack.md`](standards/stack.md) | Backend, web, mobil, iOS ve Android için ihtiyaç başına standart kütüphane |
 | [`standards/security.md`](standards/security.md) | Güvenlik kontrol listesi |
 | [`standards/wiki.md`](standards/wiki.md) | Wiki klasörleri, daily done, link ve frontmatter kuralları |
 | [`obsidian/`](obsidian/README.md) | Tüm projelerin wiki'lerini tek Obsidian vault'ta toplayan kurulum (macOS + Windows) |
