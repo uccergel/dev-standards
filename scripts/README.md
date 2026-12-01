@@ -8,7 +8,7 @@
 Docker Compose ile çalışan bir uygulamanın PostgreSQL'ini yedekler, yedeğin gerçekten
 geri yüklenebildiğini haftada bir dener ve sonuçları **dash**'e (`dash.uccergel.com`)
 bildirir. dash yedek almaz; yalnızca izler ve gecikince uyarır.
-Güvenlik listesi: `standards/security.md` → "Loglama ve kurtarma" (G-12).
+Güvenlik listesi: `standards/security.md` → "Loglama ve kurtarma".
 
 | Script | Ne yapar | Ne sıklıkla |
 |--------|----------|-------------|

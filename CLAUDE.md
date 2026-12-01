@@ -6,5 +6,6 @@ gerekçesiyle yazmak zorundadır).
 
 @standards/workflow.md
 @standards/architecture.md
+@standards/naming.md
 @standards/security.md
 @standards/wiki.md
