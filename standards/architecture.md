@@ -34,16 +34,15 @@ Birden fazla parçası olan her uygulama tek repoda (monorepo) durur ve şu adla
     kök `ios/` ve `android/` ile karışmaz.
   - `ios/`: yalnızca Swift ile yazılmış native iOS uygulaması.
   - `android/`: yalnızca Kotlin ile yazılmış native Android uygulaması.
-  - Aynı projede `mobile/` ile `ios/` yan yana durabilir (bereket örneği: Expo ve native iOS
-    birlikte). Bu durumda hangisinin asıl istemci olduğu projenin wiki'sinde yazılır.
+  - Aynı projede `mobile/` ile `ios/` yan yana durabilir (Expo ve native iOS birlikte).
+    Bu durumda hangisinin asıl istemci olduğu projenin wiki'sinde yazılır.
 - Klasör adları İngilizce ve küçük harf; Türkçe karakter ve boşluk yok.
 - Her alt projenin kendi `CLAUDE.md`'si olur: yalnızca o klasöre özgü yapı, kural, komut ve
   "Bitirmeden önce" listesi. Repo geneli kurallar kök `CLAUDE.md`'de kalır.
 - Paket yöneticisi: **npm workspaces**. Lockfile (`package-lock.json`) commit'lenir.
 
-**Mevcut projeler** (standarttan önce kuruldu, yeniden adlandırılmaz): bereket `frontend/`,
-vira `client/` + `api/api/` + `ios-app/`, kitabe `client/` + `mobil/`. Sapma her projenin
-kendi `CLAUDE.md`'sinde yazılıdır.
+Standarttan önce kurulmuş projeler klasörlerini yeniden adlandırmaz; farklı klasör adları
+sapma olarak projenin kendi `CLAUDE.md`'sinde yazılır.
 
 ## Tek tek uygulamalar (monorepo olmayan)
 
@@ -59,8 +58,8 @@ sarılmaz. `wiki/`, `CLAUDE.md`, `.claude/settings.json` ve `docs/standards/` yi
 2. **Backend katmanları:** `models` (veri + constraint) → `services/` (iş mantığı, ORM
    burada konuşur) → `api/serializers` (doğrulama + şekil) → `api/views` (ince HTTP katmanı).
    View ve serializer içinde hesap yapılmaz.
-3. **Domain sınırları test ile korunur**, konvansiyonla değil (bereket: `test_boundaries.py`,
-   vira: `import-linter`). Birbirini tanımaması gereken app'ler varsa kural bir testte yazılır.
+3. **Domain sınırları test ile korunur**, konvansiyonla değil (ör. `import-linter` kontratı veya
+   bir `test_boundaries.py` testi). Birbirini tanımaması gereken app'ler varsa kural bir testte yazılır.
 4. **Server state yalnızca TanStack Query cache'inde.** Zustand (veya benzeri) yalnızca UI
    state tutar: tema, açık dialog, seçili görünüm. Server verisi kopyalanmaz.
 5. **Feature bazlı düzen.** İstemcilerde kod `features/<domain>/` altında yan yana durur;
@@ -104,8 +103,8 @@ dosyasıdır; Swift modelleri onu izler, çelişkide `api.ts` doğrudur.
 - Swift + SwiftUI, deployment target projede belirtilir.
 - **Varsayılan proje yönetimi: Xcode "file system synchronized root group"** (objectVersion 77).
   Dosya listesi `project.pbxproj`'de tutulmaz, merge conflict çıkmaz, ek araç gerekmez.
-- Uygulama birden fazla yerel SPM paketine bölünecek kadar büyürse **XcodeGen** kullanılabilir
-  (vira örneği); bu karar projenin wiki'sine gerekçesiyle yazılır.
+- Uygulama birden fazla yerel SPM paketine bölünecek kadar büyürse **XcodeGen** kullanılabilir;
+  bu karar projenin wiki'sine gerekçesiyle yazılır.
 - Ortam ayarları `Config/*.xcconfig` katmanında: `Shared`, `Debug`, `Release` commit'lenir;
   `Local.xcconfig` (`DEVELOPMENT_TEAM` vb.) gitignore'ludur, örneği `Local.xcconfig.example`.
 - `API_BASE_URL` gibi değerler xcconfig → `Info.plist` → `Config.swift` zinciriyle okunur;

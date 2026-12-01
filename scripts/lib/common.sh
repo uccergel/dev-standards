@@ -2,7 +2,7 @@
 # pg-backup.sh ve pg-restore-test.sh için ortak parçalar. Doğrudan çalıştırılmaz.
 
 # Ortam dosyası (ilk argüman) yüklenir: cron satırı tek dosya yolu verir.
-#   APP_SLUG           zorunlu; yedek dosyası öneki ve log adı (ör. lectio)
+#   APP_SLUG           zorunlu; yedek dosyası öneki ve log adı (ör. myapp)
 #   COMPOSE_PROJECT    Dokploy compose proje adı; db konteyneri bununla bulunur
 #   DB_SERVICE         compose'taki veritabanı servisi (varsayılan: db)
 #   DB_CONTAINER       doluysa COMPOSE_PROJECT yerine doğrudan bu konteyner

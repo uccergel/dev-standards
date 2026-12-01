@@ -1,11 +1,11 @@
 # dev-standards
 
-Tüm uygulamalarım (bereket, vira, kitabe, website, ish, …) için ortak geliştirme
-standartları: klasör yapısı, çalışma kuralları, güvenlik kontrol listesi ve wiki
-disiplini. Claude Code bu dosyaları projelerin `CLAUDE.md`'si üzerinden okur.
+Tüm uygulamalarım için ortak geliştirme standartları: klasör yapısı, çalışma kuralları,
+güvenlik kontrol listesi ve wiki disiplini. Claude Code bu dosyaları projelerin
+`CLAUDE.md`'si üzerinden okur. Yeni kurulan her uygulama bu standartlarla başlar.
 
-Bu kurallar bereket ve vira'da zaten ayrı ayrı uygulanan ve oturmuş kuralların
-ortaklaştırılmış hâlidir. Yeni bir kural önce bir projede denenir, işe yararsa buraya taşınır.
+Bu kurallar gerçek projelerde uygulanıp oturmuş kuralların ortaklaştırılmış hâlidir
+ve hiçbir projeye bağlı değildir. Yeni bir kural önce bir projede denenir, işe yararsa buraya taşınır.
 
 ## İçerik
 
@@ -14,7 +14,7 @@ ortaklaştırılmış hâlidir. Yeni bir kural önce bir projede denenir, işe y
 | [`CLAUDE.md`](CLAUDE.md) | Giriş noktası; aşağıdaki standartları import eder |
 | [`standards/workflow.md`](standards/workflow.md) | Çalışma kuralları, iletişim, "bitti" tanımı, git |
 | [`standards/architecture.md`](standards/architecture.md) | Klasör adları, katman kuralları, API sözleşmesi, iOS |
-| [`standards/security.md`](standards/security.md) | Güvenlik kontrol listesi (bereket + vira denetimlerinden) |
+| [`standards/security.md`](standards/security.md) | Güvenlik kontrol listesi |
 | [`standards/wiki.md`](standards/wiki.md) | Wiki klasörleri, daily done, link ve frontmatter kuralları |
 | [`obsidian/`](obsidian/README.md) | Tüm projelerin wiki'lerini tek Obsidian vault'ta toplayan kurulum (macOS + Windows) |
 | [`claude/settings.json`](claude/settings.json) | Projelere kopyalanacak Claude izin ayarları + plugin kaydı |

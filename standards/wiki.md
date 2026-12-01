@@ -60,11 +60,11 @@ Ayrıntılar (kararlar, gerekçeler) `gunluk/`'te kalır; daily done onun yerini
 ## Linkler (GitHub + Obsidian uyumu)
 
 - Wiki içi linkler **standart markdown linki**, göreli yol ve `.md` uzantısıyla yazılır:
-  `[holdings servisi](../servisler/holdings-service.md)`.
+  `[sipariş servisi](../servisler/order-service.md)`.
 - `[[wikilink]]` ve `![[gömme]]` kullanılmaz: GitHub'da çalışmaz ve Claude'un dosyayı
   bulmasını zorlaştırır. (Vault'un kendi `ana-sayfa.md`'si repo dışında olduğu için istisnadır.)
 - Kod dosyalarına link repo köküne göre değil wiki dosyasına göre göreli yazılır
-  (`../../backend/portfolio/services/holdings.py`); frontmatter'daki `related` alanında ise
+  (`../../backend/orders/services/order_service.py`); frontmatter'daki `related` alanında ise
   repo köküne göre yol yazılır.
 - Görseller `wiki/_ekler/` altında durur, standart markdown ile gömülür: `![açıklama](../_ekler/x.png)`.
 
@@ -90,7 +90,7 @@ status: guncel          # gunluk: kapandi | hata: acik/cozuldu | dok: guncel/ars
 - Günlükte "Alınan kararlar" bölümü her kararın **gerekçesini ve elenen alternatifi** içerir.
 - Günlüğün "Sonraki adım" bölümü bir sonraki oturumun ilk işidir; bağlamı geri yüklemenin en hızlı yolu.
 - Servis dokümanı formül ve invariant'ları içermek zorundadır.
-- Bir wiki indeksi üretiliyorsa (vira: `wiki/scripts/gen_index.py`) günlük eklendikten sonra
+- Bir wiki indeksi üretiliyorsa (ör. `wiki/scripts/gen_index.py`) günlük eklendikten sonra
   indeks yeniden üretilir.
 - Obsidian'da elle yazılan notlar da bu kurallara uyar; Obsidian'ın oluşturduğu
   `Untitled.md` gibi boş dosyalar commit'lenmez.

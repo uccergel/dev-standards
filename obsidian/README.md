@@ -13,14 +13,14 @@ verir. Böylece:
 ├── .obsidian/             ← Obsidian ayarları (git dışı)
 ├── ana-sayfa.md           ← tüm projelerin daily done'ı, son günlükler, açık hatalar
 ├── standards  → ~/kod/dev-standards
-├── bereket    → ~/kod/bereket/wiki
-├── vira       → ~/kod/vira/wiki
+├── proje-a    → ~/kod/proje-a/wiki
+├── proje-b    → ~/kod/proje-b/wiki
 └── …
 ```
 
 ## 1. Vault'u kur
 
-Repoların hepsi aynı klasörün altında olmalı (ör. `~/kod/bereket`, `~/kod/vira`,
+Repoların hepsi aynı klasörün altında olmalı (ör. `~/kod/proje-a`, `~/kod/proje-b`,
 `~/kod/dev-standards`). İlk argüman bu klasör, ikincisi (isteğe bağlı) vault'un yeri.
 
 **macOS:**
