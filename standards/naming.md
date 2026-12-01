@@ -100,17 +100,14 @@ tablosundakiyle örtüşür (`Order` her yorumda "sipariş"tir, bir yerde "talep
 ## Python / Django
 
 - **App adı:** tekil, `snake_case` domain adı: `order`, `inventory`, `stock_movement`.
-- **Model:** tekil `PascalCase`: `Order`, `OrderItem`. Tablo adı Django'nun varsayılanı
-  (`<app>_<model>`); `db_table` yalnızca eski bir tabloya bağlanırken yazılır.
+- **Model:** tekil `PascalCase`: `Order`, `OrderItem`. Tablo, kolon, constraint ve index
+  adları aşağıdaki "Veritabanı" bölümüne uyar.
 - **Model alanları:**
-  - FK hedefin adıyla, `_id` eki olmadan: `customer = ForeignKey(Customer)`.
+  - FK hedefin adıyla, `_id` eki olmadan: `customer = ForeignKey(Customer)`
+    (Django kolonu `customer_id` olarak kendisi açar).
   - `related_name` çoğul: `orders`, `items`.
-  - Zaman damgası `_at` (`created_at`, `paid_at`), yalnızca tarih `_date` (`due_date`).
-  - Boolean `is_` / `has_` ile başlar: `is_active`, `has_invoice`.
   - `choices` sabitleri model içinde `TextChoices`: `class Status(models.TextChoices)`,
     üyeler `UPPER_SNAKE_CASE`, değerler `lower_snake_case`: `PAID = "paid"`.
-- **Constraint ve index adı zorunlu ve açıklayıcı:** `<model>_<alanlar>_<tür>`.
-  Tür eki: `uniq`, `chk`, `idx`. Ör. `order_customer_number_uniq`, `order_total_gte_0_chk`.
 - **Servis:** `services/<konu>.py`; fonksiyonlar fiil + nesne: `create_order`,
   `calculate_order_total`. Servis sınıfı gerekiyorsa `<Konu>Service`.
 - **Serializer:** `<Model>Serializer`; okuma ve yazma şekli ayrıysa
@@ -122,6 +119,124 @@ tablosundakiyle örtüşür (`Order` her yorumda "sipariş"tir, bir yerde "talep
   `--name <ne_yapiyor>` ile adlandırılır (`0012_backfill_order_numbers`).
 - **Test:** `tests/test_<modül>.py`; test fonksiyonu `test_<durum>_<beklenen>`:
   `test_cancel_paid_order_returns_409`.
+
+## Veritabanı
+
+Varsayılan veritabanı PostgreSQL'dir; kurallar onun davranışına göre yazılmıştır.
+
+### Genel
+
+- Tüm adlar **küçük harf `snake_case`**, ASCII. PostgreSQL tırnaksız adları küçük harfe
+  çevirir; büyük harfli veya tırnak gerektiren ad (`"OrderItem"`) açılmaz.
+- Ad en fazla **63 bayt**tır (PostgreSQL sınırı; uzunu sessizce kesilir). Django `Index`
+  adı için sınır **30 karakter**dir.
+- **SQL'in ayrılmış kelimeleri** (`order`, `user`, `group`, `table`, `limit`, `offset`,
+  `default`) ve her şeye uyan belirsiz kelimeler (`type`, `data`, `value`) kolon veya tablo
+  adı olmaz. Yerine anlamı daraltan ad:
+  `sort_order` / `position`, `owner`, `user_group`, `kind` / `category`.
+
+### Tablo
+
+- Django'nun varsayılanı kullanılır: `<app>_<model>`, tekil (`order_orderitem`,
+  `inventory_stockmovement`). `db_table` yalnızca var olan bir tabloya bağlanırken yazılır.
+- Django dışı (Prisma, elle SQL) tablolar tekil `snake_case` isimdir: `order_item`.
+- Çoka çok ara tablo Django'nunki gibi iki tarafın adıyla: `<app>_<model>_<alan>`;
+  elle açılıyorsa `<tablo_a>_<tablo_b>` (alfabetik). Ara tabloda ek veri varsa kendi
+  anlamlı adıyla bir model olur (`membership`, `order_item`).
+
+### Kolon
+
+| Ne | Kural | Örnek |
+|----|-------|-------|
+| Birincil anahtar | `id` | `id` |
+| Yabancı anahtar | `<ilişki>_id` | `customer_id`, `created_by_id` |
+| Zaman damgası (`timestamptz`) | `_at` | `created_at`, `paid_at`, `deleted_at` |
+| Yalnızca tarih (`date`) | `_date` | `due_date`, `birth_date` |
+| Boolean | `is_` / `has_` / `can_` | `is_active`, `has_invoice` |
+| Para (`numeric`) | para birimi ayrı kolon veya adda | `total_amount` + `currency`, `price_try` |
+| Birimi olan sayı | birim sonda | `duration_seconds`, `weight_grams`, `size_bytes` |
+| Sayaç | `_count` | `item_count`, `retry_count` |
+| Seçenek / durum | tekil isim, değer `lower_snake_case` | `status = 'paid'` |
+| JSON | içeriği söyleyen isim, `data` / `info` değil | `shipping_address`, `raw_payload` |
+
+- Her tabloda `created_at` ve gerekiyorsa `updated_at` bulunur; ikisi de `timestamptz`.
+- Yumuşak silme (soft delete) varsa kolon `deleted_at`'tir, `is_deleted` değil; ne zaman
+  silindiği de bilinir.
+- Kolon adı tablo adını tekrar etmez: `order_order.number`, `order_order.order_number` değil.
+
+### Constraint ve index
+
+Ad **her zaman açıkça verilir** ve PostgreSQL'in kendi varsayılan eklerini kullanır;
+böylece `psql`, hata mesajları ve otomatik üretilenlerle aynı dili konuşur.
+Biçim: `<tablo>_<kolonlar>_<ek>`.
+
+| Tür | Ek | Örnek |
+|-----|----|-------|
+| Birincil anahtar | `pkey` | `order_order_pkey` (otomatik) |
+| Yabancı anahtar | `fkey` | Django üretir; elle yazılırsa `order_order_customer_id_fkey` |
+| Tekillik (unique) | `key` | `order_order_customer_id_number_key` |
+| Check | `check` | `order_order_total_amount_gte_0_check` |
+| Index | `idx` | `order_order_status_created_at_idx` |
+| Exclusion | `excl` | `booking_booking_room_id_period_excl` |
+
+- Kısmi (`WHERE`) index veya constraint koşulu adda söylenir:
+  `order_order_number_active_key` (yalnızca `deleted_at IS NULL` satırlarında tekil).
+- Ad 63 bayta (Django `Index` için 30 karaktere) sığmazsa tablo öneki atılır, kolon
+  adları kısaltılmaz: `order_status_created_idx`. Kısaltma yerine anlamlı bir özet seçilir.
+
+```python
+class Meta:
+    db_table_comment = "Sipariş: müşterinin tek seferde verdiği ürün talebi."
+    constraints = [
+        models.UniqueConstraint(
+            fields=["customer", "number"], name="order_order_customer_id_number_key"
+        ),
+        models.CheckConstraint(
+            condition=Q(total_amount__gte=0), name="order_order_total_amount_gte_0_check"
+        ),
+    ]
+    indexes = [
+        models.Index(fields=["status", "created_at"], name="order_status_created_idx"),
+    ]
+```
+
+### Veritabanı yorumları
+
+Türkçe karşılık ve amaç kuralı veritabanına da taşınır; rapor aracı veya `psql` ile
+bakan biri modeli açmadan anlamı görür.
+
+- Her model `Meta.db_table_comment` taşır (`<Türkçe karşılık>: <ne için kullanılır>.`).
+- Kolon için `db_comment` yalnızca birim, hesap yöntemi veya olası değerler adından
+  anlaşılmıyorsa yazılır; Türkçe karşılık zaten `verbose_name`'dedir.
+- Django dışında `COMMENT ON TABLE` / `COMMENT ON COLUMN` kullanılır.
+
+### Diğer nesneler
+
+| Nesne | Kural | Örnek |
+|-------|-------|-------|
+| Veritabanı | proje adı, `snake_case` | `myapp` |
+| Uygulama rolü | `<veritabanı>_app` | `myapp_app` |
+| Salt okunur rol | `<veritabanı>_readonly` | `myapp_readonly` (rapor, yedek testi) |
+| View | `<konu>_view` | `order_daily_summary_view` |
+| Materialized view | `<konu>_mv` | `sales_monthly_mv` |
+| Fonksiyon | fiil + nesne | `calculate_order_total()` |
+| Trigger | `<tablo>_<zaman>_<olay>_trg` | `order_order_before_update_trg` |
+| Şema | varsayılan `public`; ayrı şema yalnızca gerekçesiyle | `reporting` |
+
+### Prisma
+
+Prisma'da model `PascalCase` tekil, alan `camelCase` yazılır (Prisma'nın kuralı);
+veritabanı adları yine bu bölüme uyar. Eşleme `@@map` ve `@map` ile yapılır:
+
+```prisma
+/// Sipariş kalemi: bir siparişteki tek ürün satırı ve miktarı.
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  orderId   Int      @map("order_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  @@map("order_item")
+}
+```
 
 ## API
 
@@ -250,6 +365,7 @@ Projenin sapmaları kendi `CLAUDE.md`'sinde yazılır.
 | TypeScript | Google TypeScript Style Guide; React için React dokümantasyonu (hook ve bileşen adları) |
 | Swift | Swift API Design Guidelines |
 | Kotlin | Kotlin coding conventions |
+| Veritabanı | PostgreSQL dokümantasyonu (tanımlayıcı kuralları, varsayılan constraint ekleri) |
 | REST API | Kaynak odaklı URL tasarımı (çoğul isim, küçük harf, kelime ayırıcı tire) |
 | Git | Conventional Commits |
 

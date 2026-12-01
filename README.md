@@ -14,7 +14,7 @@ ve hiçbir projeye bağlı değildir. Yeni bir kural önce bir projede denenir, 
 | [`CLAUDE.md`](CLAUDE.md) | Giriş noktası; aşağıdaki standartları import eder |
 | [`standards/workflow.md`](standards/workflow.md) | Çalışma kuralları, iletişim, "bitti" tanımı, git |
 | [`standards/architecture.md`](standards/architecture.md) | Klasör adları, katman kuralları, API sözleşmesi, iOS |
-| [`standards/naming.md`](standards/naming.md) | Kod, dosya, API, veritabanı ve dal isimlendirmesi; Türkçe amaç yorumu; isimlendirme ve SOLID |
+| [`standards/naming.md`](standards/naming.md) | Kod, dosya, API, veritabanı (tablo, kolon, constraint, index) ve dal isimlendirmesi; Türkçe amaç yorumu; isimlendirme ve SOLID |
 | [`standards/security.md`](standards/security.md) | Güvenlik kontrol listesi |
 | [`standards/wiki.md`](standards/wiki.md) | Wiki klasörleri, daily done, link ve frontmatter kuralları |
 | [`obsidian/`](obsidian/README.md) | Tüm projelerin wiki'lerini tek Obsidian vault'ta toplayan kurulum (macOS + Windows) |
