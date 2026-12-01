@@ -3,6 +3,9 @@
 Bu belge kod, dosya, API ve veritabanı adlarını belirler. Klasör adları `architecture.md`'de,
 wiki dosya adları `wiki.md`'de, commit biçimi `workflow.md`'dedir.
 
+Kurallar her dilin genel kabul görmüş rehberine dayanır (bkz. sondaki "Dayanak").
+Burada yazılmayan bir durumda o dilin rehberi geçerlidir.
+
 ## Genel ilkeler
 
 1. **Kod İngilizce.** Değişken, fonksiyon, sınıf, dosya, URL, alan ve tablo adları İngilizce.
@@ -32,7 +35,7 @@ wiki dosya adları `wiki.md`'de, commit biçimi `workflow.md`'dedir.
 | Değişken / alan | `snake_case` | `camelCase` | `lowerCamelCase` |
 | Sabit | `UPPER_SNAKE_CASE` | `UPPER_SNAKE_CASE` | `lowerCamelCase` (`static let`) |
 | Enum üyesi | `UPPER_SNAKE_CASE` | `PascalCase` | `lowerCamelCase` |
-| Private | `_prefix` | `#private` veya modül dışına export edilmez | `private` anahtar kelimesi |
+| Private | `_prefix` | `private` anahtar kelimesi (`_` öneki yok); modül içi yardımcı export edilmez | `private` anahtar kelimesi |
 
 ## Python / Django
 
@@ -69,16 +72,21 @@ wiki dosya adları `wiki.md`'de, commit biçimi `workflow.md`'dedir.
 - **Router:** `basename` tekil `kebab-case` (`order-item`); `path(..., name=...)` `kebab-case`
   (`dashboard-summary`).
 - **JSON alanları ve query parametreleri `snake_case`.** Backend ne dönüyorsa istemci tipi
-  aynı adla yazar; istemcide `camelCase`'e çeviren ara katman kurulmaz. Böylece bir alan
-  her katmanda aranınca bulunur. (Swift bunu `convertFromSnakeCase` ile kendisi çözer.)
+  aynı adla yazar; istemcide `camelCase`'e çeviren ara katman kurulmaz. Gerekçe: DRF'nin
+  ve Python'un doğal biçimi budur, Stripe ve GitHub gibi yaygın API'ler de `snake_case`
+  kullanır; dönüşüm katmanı ek bağımlılık ve "aynı alanın iki adı" demektir, bir alan her
+  katmanda aynı adla aranıp bulunur. (Swift bunu `convertFromSnakeCase` ile kendisi çözer.)
+  JSON'daki bu alanlar TypeScript'te genel `camelCase` kuralının tek istisnasıdır.
 - Liste yanıtı sayfalama zarfı DRF'nin varsayılanı: `count`, `next`, `previous`, `results`.
 
 ## TypeScript / React
 
 - **Tüm dosya ve klasör adları `kebab-case`**, bileşen dosyaları dahil:
-  `order-form.tsx` içinde `export function OrderForm`. shadcn de bu düzeni üretir;
-  ayrıca büyük/küçük harf farkıyla yapılan yeniden adlandırmalar macOS ve Windows'ta git'i
-  şaşırtır, tek biçim bunu önler.
+  `order-form.tsx` içinde `export function OrderForm`. Gerekçe: Google TypeScript Style
+  Guide dosya adlarını küçük harfle ister; shadcn/ui, Next.js ve Angular aynı düzeni
+  kullanır; macOS ve Windows dosya sistemleri büyük/küçük harfe duyarsız olduğundan
+  `PascalCase` dosyalarda yalnızca harf büyüklüğünü değiştiren yeniden adlandırmalar
+  git'te kırılır. Tek biçim, bileşen mi yardımcı mı diye düşünmeyi de ortadan kaldırır.
 - **Feature dosya ekleri** (`features/<domain>/`):
 
   | Dosya | İçerik |
@@ -100,6 +108,8 @@ wiki dosya adları `wiki.md`'de, commit biçimi `workflow.md`'dedir.
   (`getOrder`, `listOrders`, `createOrder`, `updateOrder`, `deleteOrder`).
 - **Route dosyaları** TanStack Router'ın kuralına uyar (`$orderId.tsx`, `_layout.tsx`).
 - Yalnızca gerçekten sabit, modül düzeyi değerler `UPPER_SNAKE_CASE` (`MAX_UPLOAD_BYTES`).
+- Sabit değer kümeleri için `enum` yerine string union tercih edilir
+  (`type OrderStatus = "pending" | "paid"`); değerler backend'deki `choices` değerleriyle aynıdır.
 
 ## Swift / iOS
 
@@ -140,3 +150,18 @@ Bu standarttan önce yazılmış kod toplu olarak yeniden adlandırılmaz (`work
 diff). Mevcut bir klasöre eklenen yeni dosya o klasörün yerleşik düzenine uyar; tutarlılık
 standarttan önce gelir. Yeni klasör, yeni app ve yeni feature bu belgeye göre adlandırılır.
 Projenin sapmaları kendi `CLAUDE.md`'sinde yazılır.
+
+## Dayanak
+
+| Alan | Rehber |
+|------|--------|
+| Python | PEP 8 (Style Guide for Python Code) |
+| Django | Django coding style ve model alan adları için Django dokümantasyonu |
+| TypeScript | Google TypeScript Style Guide; React için React dokümantasyonu (hook ve bileşen adları) |
+| Swift | Swift API Design Guidelines |
+| Kotlin | Kotlin coding conventions |
+| REST API | Kaynak odaklı URL tasarımı (çoğul isim, küçük harf, kelime ayırıcı tire) |
+| Git | Conventional Commits |
+
+Bu belge ile rehber çelişirse bu belge geçerlidir; çelişkinin gerekçesi ilgili maddede yazılıdır
+(ör. JSON alanlarının `snake_case` kalması).
