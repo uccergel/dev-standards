@@ -3,11 +3,11 @@
 # eski yedekleri siler, isteğe bağlı sunucu dışına kopyalar ve sonucu dash'e bildirir.
 # Kullanım ve kurulum: scripts/README.md
 #
-#   pg-backup.sh /etc/dash-backup/lectio.env
+#   pg-backup.sh /etc/dash-backup/myapp.env
 #
 # Ek ortam (ortaklar için bkz. lib/common.sh):
 #   KEEP_DAYS      bundan eski yedekler silinir (varsayılan 14)
-#   RCLONE_REMOTE  doluysa yedek rclone ile oraya da kopyalanır (ör. b2:yedek/lectio)
+#   RCLONE_REMOTE  doluysa yedek rclone ile oraya da kopyalanır (ör. b2:yedek/myapp)
 set -euo pipefail
 # shellcheck source=lib/common.sh
 . "$(dirname "$(readlink -f "$0")")/lib/common.sh"

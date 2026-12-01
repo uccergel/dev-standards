@@ -42,8 +42,8 @@ GROUP BY split(file.folder, "/")[0] AS Proje
 
 ## Son oturum günlükleri
 
-Klasöre göre seçer; böylece standart frontmatter'ı (`title`, `date`) ve vira'nın Türkçe
-şemasını (`baslik`, `tarih`), kitabe'nin `created` alanını birlikte gösterir.
+Klasöre göre seçer; böylece standart frontmatter'ı (`title`, `date`) ile eski şemaları
+(`baslik` + `tarih` veya `created`) birlikte gösterir.
 
 ```dataview
 TABLE WITHOUT ID

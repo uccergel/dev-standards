@@ -39,19 +39,19 @@ cron loguna yazılır.
    ```
 
    ```bash
-   sudo install -m 600 /dev/null /etc/dash-backup/lectio.env
+   sudo install -m 600 /dev/null /etc/dash-backup/myapp.env
    ```
 
    İçeriği (dash'in verdiği satırlar + proje adı):
 
    ```bash
-   APP_SLUG=lectio
+   APP_SLUG=myapp
    DASH_URL=https://dash.uccergel.com
    DASH_BACKUP_TOKEN=dbk_…
-   COMPOSE_PROJECT=lectio-abc123   # Dokploy'daki compose proje adı (aşağıya bak)
-   # BACKUP_DIR=/var/backups/lectio   (varsayılan)
+   COMPOSE_PROJECT=myapp-abc123   # Dokploy'daki compose proje adı (aşağıya bak)
+   # BACKUP_DIR=/var/backups/myapp   (varsayılan)
    # KEEP_DAYS=14
-   # RCLONE_REMOTE=b2:yedek/lectio    (sunucu dışı kopya)
+   # RCLONE_REMOTE=b2:yedek/myapp    (sunucu dışı kopya)
    ```
 
    **`COMPOSE_PROJECT` nasıl bulunur:** sunucuda
@@ -68,11 +68,11 @@ cron loguna yazılır.
 4. **İlk deneme** (elle):
 
    ```bash
-   sudo /opt/dev-standards/scripts/pg-backup.sh /etc/dash-backup/lectio.env
+   sudo /opt/dev-standards/scripts/pg-backup.sh /etc/dash-backup/myapp.env
    ```
 
    ```bash
-   sudo /opt/dev-standards/scripts/pg-restore-test.sh /etc/dash-backup/lectio.env
+   sudo /opt/dev-standards/scripts/pg-restore-test.sh /etc/dash-backup/myapp.env
    ```
 
    dash'teki Yedek bölümü "Sağlıklı" göstermeli.
@@ -80,8 +80,8 @@ cron loguna yazılır.
 5. **Cron** (`sudo crontab -e`; saatler sunucu saat diliminde):
 
    ```
-   0 3 * * *  /opt/dev-standards/scripts/pg-backup.sh       /etc/dash-backup/lectio.env >> /var/log/dash-backup.log 2>&1
-   30 4 * * 0 /opt/dev-standards/scripts/pg-restore-test.sh /etc/dash-backup/lectio.env >> /var/log/dash-backup.log 2>&1
+   0 3 * * *  /opt/dev-standards/scripts/pg-backup.sh       /etc/dash-backup/myapp.env >> /var/log/dash-backup.log 2>&1
+   30 4 * * 0 /opt/dev-standards/scripts/pg-restore-test.sh /etc/dash-backup/myapp.env >> /var/log/dash-backup.log 2>&1
    ```
 
    Her uygulama için aynı iki satır, kendi `.env` dosyasıyla. Saatleri birkaç dakika kaydır
@@ -100,7 +100,7 @@ cron loguna yazılır.
 Önce uygulamayı durdur (yazma olmasın), sonra boş bir veritabanına:
 
 ```bash
-gunzip -c /var/backups/lectio/lectio-YYYYMMDD-HHMMSS.sql.gz | docker exec -i <db-konteyneri> sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+gunzip -c /var/backups/myapp/myapp-YYYYMMDD-HHMMSS.sql.gz | docker exec -i <db-konteyneri> sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
 Yedek `--no-owner --no-privileges` ile alınır: hedefteki kullanıcıya göre geri yüklenir.

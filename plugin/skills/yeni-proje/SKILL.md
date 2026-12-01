@@ -27,8 +27,8 @@ Tek seferde, en fazla 4 soru. Cevabı açık olanı sorma.
    kuralı geçerli: kökte, framework'ün varsayılan düzeniyle.
 3. **Web için:** Vite SPA + Django API mı, yoksa TanStack Start (web + API tek
    uygulama, Prisma) mı? Kararın gerekçesini kısa ver: ayrı backend gereksizse tek
-   uygulama daha az altyapıdır (kitabe/Lectio örneği); birden çok istemci (web + iOS +
-   Expo) aynı API'yi kullanacaksa Django (bereket/vira örneği).
+   uygulama daha az altyapıdır; birden çok istemci (web + iOS + Expo) aynı API'yi
+   kullanacaksa Django.
 4. **Dağıtım ve kimlik:** Dokploy'da bir alan adı mı? Kullanıcı girişi olacak mı?
 
 ## 3. Plan ve onay

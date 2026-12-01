@@ -3,7 +3,7 @@
 # tablo sayısını kontrol eder, konteyneri siler ve sonucu dash'e bildirir.
 # Uygulamanın veritabanına DOKUNMAZ. Kullanım: scripts/README.md
 #
-#   pg-restore-test.sh /etc/dash-backup/lectio.env
+#   pg-restore-test.sh /etc/dash-backup/myapp.env
 #
 # Ek ortam (ortaklar için bkz. lib/common.sh):
 #   MIN_TABLES      en az bu kadar tablo açılmalı (varsayılan 1)
